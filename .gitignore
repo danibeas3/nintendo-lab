@@ -1,0 +1,7 @@
+# Archivos locales / originales de referencia que no forman parte de la web desplegada
+2. control parental 3ds/mkey-master.zip
+2. control parental 3ds/mkey-master/
+2. control parental 3ds/comands.txt
+2. control parental 3ds/*.lnk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Switch Check — Comprobador retro de número de serie Nintendo Switch</title>
+  <meta name="description" content="Comprueba al instante si tu Nintendo Switch es vulnerable al exploit RCM (Fusée Gelée), posiblemente parcheada o parcheada introduciendo su número de serie.">
+  <meta name="theme-color" content="#a61b29">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al comprobador</a>
+
+  <header class="console-header">
+    <div class="header-trim" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <a href="#main-content" class="brand" aria-label="Switch Check, inicio">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="7" fill="#a61b29" stroke="#1c1a19" stroke-width="2.5"/>
+          <rect x="6" y="6" width="12" height="28" rx="3" fill="#f3ece1"/>
+          <circle cx="12" cy="14" r="3" fill="#1c1a19"/>
+          <rect x="22" y="6" width="12" height="28" rx="3" fill="#1c1a19"/>
+          <circle cx="28" cy="24" r="3" fill="#f3ece1"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">SWITCH CHECK</span>
+          <span class="brand-sub">DIAGNÓSTICO SERIE RCM</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Principal">
+        <ul>
+          <li><a href="../index.html">← Hub</a></li>
+          <li><a href="#comprobador">Comprobador</a></li>
+          <li><a href="#donde-esta">Dónde está</a></li>
+          <li><a href="#rangos">Rangos</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" id="sound-toggle" class="sfx-toggle" aria-pressed="true">
+        <svg class="sfx-icon sfx-icon-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path d="M19 5a9 9 0 0 1 0 14"/>
+        </svg>
+        <svg class="sfx-icon sfx-icon-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M22 9l-6 6"/>
+          <path d="M16 9l6 6"/>
+        </svg>
+        <span class="sfx-label">SFX 8-BIT</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-shell">
+    <section id="comprobador" class="hero-deck">
+      <div class="hero-intro">
+        <h1 tabindex="-1">¿Tu Nintendo Switch es vulnerable?</h1>
+        <p class="lead">
+          Introduce el número de serie de tu consola para comprobar al instante si es <strong>no parcheada (RCM / Fusée Gelée)</strong>, <strong>posiblemente parcheada</strong> o <strong>parcheada de fábrica</strong>, junto con su modelo y región.
+        </p>
+      </div>
+
+      <div class="famicom-deck">
+        <div class="deck-plate">
+          <div class="deck-plate-bar" aria-hidden="true">
+            <span class="plate-screw"></span>
+            <span class="plate-label">FAMILY COMPUTER DIAGNOSTIC UNIT · HVC-001</span>
+            <span class="plate-led" id="power-led"></span>
+          </div>
+
+          <div class="deck-grid">
+            <div class="input-panel">
+              <form id="serial-form" novalidate aria-labelledby="form-heading">
+                <h2 id="form-heading" class="panel-heading">Introduce tu número de serie</h2>
+
+                <div class="field-group">
+                  <label for="serial-input" class="field-label">
+                    Número de serie <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <p id="serial-hint" class="field-hint">
+                    Escribe o pega al menos los 10 primeros caracteres (ej. <code>XAW10065000000</code> o <code>XAJ4004200</code>). Atajo: <kbd>/</kbd>
+                  </p>
+                  <div class="input-slot">
+                    <input
+                      type="text"
+                      id="serial-input"
+                      name="serial"
+                      required
+                      minlength="7"
+                      maxlength="18"
+                      pattern="[A-Za-z]{3}[A-Za-z0-9\-\s]{4,15}"
+                      placeholder="XAW10065000000"
+                      autocomplete="off"
+                      autocorrect="off"
+                      autocapitalize="characters"
+                      spellcheck="false"
+                      enterkeyhint="search"
+                      aria-describedby="serial-hint"
+                      data-error="serial-error"
+                    >
+                    <button type="button" id="clear-btn" class="slot-clear" aria-label="Borrar número de serie" hidden>
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div id="serial-error" class="error-msg">
+                    <svg role="img" aria-label="Error" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M12 8v5M12 16h.01"/>
+                    </svg>
+                    <span>Introduce un número de serie válido: empieza por 3 letras (como XAW, XAJ, XKJ, XTW) seguidas de números.</span>
+                  </div>
+                </div>
+
+                <div class="prefix-strip">
+                  <span class="strip-label" id="prefix-strip-label">Prefijos rápidos:</span>
+                  <div class="prefix-buttons" role="group" aria-labelledby="prefix-strip-label">
+                    <button type="button" class="chip-btn" data-prefix="XAW1">XAW1</button>
+                    <button type="button" class="chip-btn" data-prefix="XAW4">XAW4</button>
+                    <button type="button" class="chip-btn" data-prefix="XAW7">XAW7</button>
+                    <button type="button" class="chip-btn" data-prefix="XAJ1">XAJ1</button>
+                    <button type="button" class="chip-btn" data-prefix="XAJ4">XAJ4</button>
+                    <button type="button" class="chip-btn" data-prefix="XAJ7">XAJ7</button>
+                    <button type="button" class="chip-btn" data-prefix="XKJ1">XKJ</button>
+                    <button type="button" class="chip-btn" data-prefix="XTW1">XTW</button>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary">
+                    <span class="btn-badge" aria-hidden="true">A</span>
+                    <span>Comprobar serie</span>
+                  </button>
+                  <button type="reset" class="btn-secondary">
+                    <span class="btn-badge btn-badge-b" aria-hidden="true">B</span>
+                    <span>Limpiar</span>
+                  </button>
+                </div>
+
+                <div class="sample-bar">
+                  <span class="sample-label">Probar ejemplo:</span>
+                  <button type="button" class="sample-link" data-sample="XAW10062001234">Vulnerable</button>
+                  <button type="button" class="sample-link" data-sample="XAJ40051009876">Dudosa</button>
+                  <button type="button" class="sample-link" data-sample="XKJ10023456789">Parcheada (V2)</button>
+                  <button type="button" class="sample-link" data-sample="XTW10045678901">OLED</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="crt-panel" aria-labelledby="result-heading">
+              <div class="crt-bezel">
+                <div class="crt-screen" id="crt-screen" data-state="idle">
+                  <div class="crt-topbar">
+                    <span class="crt-channel">CRT-DIAG · CH 03</span>
+                    <span class="crt-serial-tag" id="crt-serial-tag">STANDBY</span>
+                  </div>
+
+                  <div id="result-content" class="crt-body">
+                    <div class="crt-idle">
+                      <svg class="cartridge-glyph" viewBox="0 0 64 52" width="64" height="52" fill="none" aria-hidden="true">
+                        <rect x="4" y="4" width="56" height="44" rx="4" stroke="currentColor" stroke-width="2.5"/>
+                        <path d="M12 4v10h40V4" stroke="currentColor" stroke-width="2.5"/>
+                        <rect x="14" y="20" width="36" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+                        <path d="M22 28h20" stroke="currentColor" stroke-width="2.5"/>
+                        <path d="M16 44v4M24 44v4M32 44v4M40 44v4M48 44v4" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                      <h2 id="result-heading" class="crt-title">INSERTA NÚMERO DE SERIE</h2>
+                      <p class="crt-desc">Escribe el código de tu consola en el panel izquierdo y pulsa <strong>Comprobar serie</strong> para ver el diagnóstico completo.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section id="history-bar" class="history-bar" aria-labelledby="history-heading" hidden>
+            <div class="history-header">
+              <h3 id="history-heading" class="history-title">Consultas recientes</h3>
+              <button type="button" id="clear-history" class="text-btn">Borrar historial</button>
+            </div>
+            <ul id="history-list" class="history-list" role="list"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="donde-esta" class="guide-section">
+      <div class="section-head">
+        <h2>¿Dónde encuentro el número de serie?</h2>
+        <p>Puedes consultarlo en dos lugares. Si compraste la consola de segunda mano, comprueba siempre el número dentro de los ajustes del sistema.</p>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-block">
+          <figure class="hardware-figure">
+            <svg viewBox="0 0 360 150" role="img" aria-label="Diagrama de la parte inferior de la Nintendo Switch mostrando la pegatina del número de serie junto al puerto USB-C" class="hardware-svg">
+              <rect x="18" y="42" width="324" height="68" rx="14" fill="#2a2623" stroke="#1c1a19" stroke-width="2.5"/>
+              <rect x="18" y="42" width="46" height="68" rx="14" fill="#a61b29" stroke="#1c1a19" stroke-width="2.5"/>
+              <rect x="296" y="42" width="46" height="68" rx="14" fill="#2a4d8f" stroke="#1c1a19" stroke-width="2.5"/>
+              <rect x="164" y="69" width="32" height="14" rx="7" fill="#111010" stroke="#b8862d" stroke-width="1.5"/>
+              <rect x="86" y="56" width="66" height="40" rx="3" fill="#faf6ef" stroke="#b8862d" stroke-width="2"/>
+              <path d="M94 64v14M98 64v14M101 64v14M106 64v14M109 64v14M114 64v14M118 64v14M121 64v14M127 64v14M131 64v14M136 64v14M141 64v14" stroke="#1c1a19" stroke-width="1.6"/>
+              <text x="119" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#a61b29">XAW10065...</text>
+              <line x1="119" y1="56" x2="119" y2="24" stroke="#a61b29" stroke-width="2" stroke-dasharray="3 3"/>
+              <circle cx="119" cy="24" r="4" fill="#a61b29"/>
+              <text x="130" y="28" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#1c1a19">Pegatina blanca inferior</text>
+              <text x="180" y="132" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" fill="#544d46">Puerto USB-C</text>
+              <line x1="180" y1="88" x2="180" y2="118" stroke="#544d46" stroke-width="1.5"/>
+            </svg>
+            <figcaption>Vista inferior de la consola Nintendo Switch</figcaption>
+          </figure>
+          <div class="guide-copy">
+            <h3>1. En la parte inferior de la consola</h3>
+            <p>Mira el borde inferior de la Switch, justo a la izquierda del puerto de carga USB-C. Encontrarás una pegatina blanca con un código de barras y el código que empieza por <code>X</code> (también aparece en la parte inferior de la caja original).</p>
+          </div>
+        </article>
+
+        <article class="guide-block">
+          <figure class="hardware-figure">
+            <svg viewBox="0 0 360 150" role="img" aria-label="Diagrama del menú Configuración de la consola mostrando la ruta hacia Número de serie" class="hardware-svg">
+              <rect x="28" y="16" width="304" height="118" rx="8" fill="#1a1d24" stroke="#1c1a19" stroke-width="2.5"/>
+              <rect x="40" y="28" width="84" height="94" rx="4" fill="#252a34"/>
+              <rect x="48" y="42" width="68" height="10" rx="2" fill="#3a4150"/>
+              <rect x="48" y="60" width="68" height="10" rx="2" fill="#3a4150"/>
+              <rect x="48" y="78" width="68" height="14" rx="2" fill="#a61b29"/>
+              <text x="82" y="88" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8.5" font-weight="700" fill="#faf6ef">Consola</text>
+              <rect x="136" y="28" width="184" height="94" rx="4" fill="#20252e"/>
+              <text x="148" y="48" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="#f3ece1">Números de serie</text>
+              <line x1="148" y1="56" x2="308" y2="56" stroke="#3a4150" stroke-width="1"/>
+              <text x="148" y="74" font-family="Space Grotesk, sans-serif" font-size="9" fill="#b4bccb">Consola</text>
+              <rect x="148" y="82" width="160" height="24" rx="3" fill="#13161b" stroke="#2fb468" stroke-width="1.5"/>
+              <text x="158" y="98" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#6ee7a8">XAJ40038120945</text>
+            </svg>
+            <figcaption>Menú interno de Nintendo Switch (más fiable)</figcaption>
+          </figure>
+          <div class="guide-copy">
+            <h3>2. En la configuración del sistema</h3>
+            <p>Abre <strong>Configuración de la consola</strong> → baja hasta <strong>Consola</strong> → selecciona <strong>Números de serie</strong>. Es el método más fiable porque no se ve afectado si alguien cambió la carcasa externa.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="rangos" class="ranges-section">
+      <div class="section-head">
+        <h2>Tabla de rangos de referencia</h2>
+        <p>Base de datos comunitaria del exploit RCM (Fusée Gelée). Haz clic en cualquier prefijo para cargarlo directamente en el comprobador.</p>
+      </div>
+
+      <search class="table-controls">
+        <div class="search-field">
+          <label for="table-filter" class="visually-hidden">Filtrar por prefijo, modelo o región</label>
+          <input
+            type="search"
+            id="table-filter"
+            name="table-filter"
+            placeholder="Filtrar por prefijo (ej. XAJ4, OLED, Japón)..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          >
+        </div>
+        <div class="filter-tabs" role="group" aria-label="Filtrar categoría de hardware">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" class="filter-btn" data-filter="v1" aria-pressed="false">Switch V1 (RCM)</button>
+          <button type="button" class="filter-btn" data-filter="patched" aria-pressed="false">V2 / Lite / OLED</button>
+        </div>
+      </search>
+
+      <div class="table-wrap" tabindex="0" aria-label="Tabla desplazable de rangos de números de serie">
+        <table class="ranges-table">
+          <caption>Rangos de vulnerabilidad RCM por prefijo de número de serie de Nintendo Switch</caption>
+          <thead>
+            <tr>
+              <th scope="col">Prefijo</th>
+              <th scope="col">Modelo y región</th>
+              <th scope="col">No parcheada (Vulnerable)</th>
+              <th scope="col">Posiblemente parcheada</th>
+              <th scope="col">Parcheada</th>
+            </tr>
+          </thead>
+          <tbody id="ranges-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        <strong>Aviso:</strong> Los resultados son orientativos y se basan en los rangos documentados por la comunidad para el exploit <em>Fusée Gelée</em> (RCM). En consolas «Posiblemente parcheadas», la única forma 100% segura es probar a inyectar un payload en modo RCM.
+      </p>
+      <p class="footer-meta">
+        Switch Check · Estética retro inspirada en Famicom (1983) · Sin afiliación con Nintendo Co., Ltd.
+      </p>
+    </div>
+  </footer>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

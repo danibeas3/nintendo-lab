@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nintendo Lab — Lanzadera de herramientas retro y utilidades</title>
+  <meta name="description" content="Lanzadera personal de herramientas offline para consolas Nintendo: comprobador de número de serie Switch RCM, generador de clave maestra 3DS y futuras utilidades.">
+  <meta name="theme-color" content="#c80010">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar a las herramientas</a>
+
+  <header class="hub-header">
+    <div class="sfc-stripe" aria-hidden="true">
+      <span class="stripe-red"></span>
+      <span class="stripe-blue"></span>
+      <span class="stripe-yellow"></span>
+      <span class="stripe-green"></span>
+    </div>
+    <div class="container header-inner">
+      <a href="#main-content" class="racetrack-brand" aria-label="Nintendo Lab, inicio">
+        <span class="racetrack-pill">NINTENDO LAB</span>
+        <span class="brand-caption">CENTRAL DE UTILIDADES</span>
+      </a>
+
+      <div class="header-tools">
+        <div class="sfc-dots" aria-hidden="true">
+          <span class="dot-red"></span>
+          <span class="dot-yellow"></span>
+          <span class="dot-blue"></span>
+          <span class="dot-green"></span>
+        </div>
+        <button type="button" id="sound-toggle" class="sfx-btn" aria-pressed="true">
+          <svg class="sfx-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M19 5a9 9 0 0 1 0 14"/>
+          </svg>
+          <svg class="sfx-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M22 9l-6 6M16 9l6 6"/>
+          </svg>
+          <span>SFX</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container hub-main">
+    <section class="hero-stage">
+      <div class="hero-copy">
+        <h1 tabindex="-1">Tu lanzadera de herramientas Nintendo</h1>
+        <p class="hero-lead">
+          Todas tus utilidades para consolas Nintendo reunidas en un mismo lugar: rápidas, bonitas y <strong>100% offline</strong> directamente en el navegador.
+        </p>
+      </div>
+
+      <div class="console-status-panel" aria-label="Resumen de la colección">
+        <div class="status-row">
+          <span class="status-led" aria-hidden="true"></span>
+          <span class="status-label">SISTEMA LISTO</span>
+        </div>
+        <dl class="status-stats">
+          <div>
+            <dt>Activas</dt>
+            <dd id="stat-active">0</dd>
+          </div>
+          <div>
+            <dt>Consolas</dt>
+            <dd id="stat-consoles">Switch · 3DS · DSi · Wii</dd>
+          </div>
+          <div>
+            <dt>Modo</dt>
+            <dd>Offline local</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="launcher-section" aria-labelledby="shelf-heading">
+      <div class="shelf-toolbar">
+        <h2 id="shelf-heading" class="visually-hidden">Catálogo de herramientas</h2>
+
+        <search class="search-bar">
+          <label for="tool-search" class="visually-hidden">Buscar herramienta o consola</label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input
+              type="search"
+              id="tool-search"
+              name="q"
+              placeholder="Buscar herramienta (ej. Switch, 3DS, parental, serie)..."
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+            >
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+        </search>
+
+        <div class="console-filters" role="group" aria-label="Filtrar por consola">
+          <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">Todas</button>
+          <button type="button" class="filter-pill" data-filter="switch" aria-pressed="false">Nintendo Switch</button>
+          <button type="button" class="filter-pill" data-filter="3ds" aria-pressed="false">Nintendo 3DS / 2DS</button>
+          <button type="button" class="filter-pill" data-filter="upcoming" aria-pressed="false">Próximamente</button>
+        </div>
+      </div>
+
+      <div id="tools-grid" class="tools-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <div class="container footer-inner">
+      <p>Nintendo Lab · Colección personal de utilidades retro y diagnóstico offline.</p>
+      <p class="footer-sub">Sin afiliación con Nintendo Co., Ltd. · Todas las herramientas funcionan en local sin enviar datos externos.</p>
+    </div>
+  </footer>
+
+  <script src="tools-registry.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>
