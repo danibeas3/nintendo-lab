@@ -3,5 +3,11 @@
   "compatibility_date": "2026-11-28",
   "assets": {
     "directory": "."
-  }
+  },
+  "routes": [
+    {
+      "pattern": "nintendolab.daniruiz.com",
+      "custom_domain": true
+    }
+  ]
 }
