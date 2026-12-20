@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TWiLight Menu++ — Edición DR Tutoriales 2027 · Nintendo Lab</title>
+  <meta name="description" content="Guía completa de TWiLight Menu++ v27.25.1 Edición DR Tutoriales 2027 para Nintendo 3DS y 2DS: instalación correcta desde FBI, carpetas de ROMs, tema SNES personalizado y solución de problemas.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="sfc-stripe" aria-hidden="true">
+      <span class="s-red"></span>
+      <span class="s-yellow"></span>
+      <span class="s-green"></span>
+      <span class="s-blue"></span>
+    </div>
+    <div class="container header-inner">
+      <a href="../index.html" class="back-link">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <path d="M19 12H5M11 18l-6-6 6-6"/>
+        </svg>
+        <span>Volver a Nintendo Lab</span>
+      </a>
+      <div class="brand-badge">
+        <span class="brand-pill">TWILIGHT MENU++</span>
+        <span class="brand-ver">v27.25.1 · DR 2027</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page-main">
+    <!-- HERO -->
+    <section class="hero-grid" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">Nintendo DS · DSi · Retro en 3DS / 2DS</span>
+        <h1 id="hero-title">TWiLight Menu++ <span class="accent">DR Tutoriales 2027</span></h1>
+        <p class="hero-lead">
+          El lanzador definitivo para ejecutar tus juegos de <strong>Nintendo DS</strong> de forma nativa (mediante <code>nds-bootstrap</code>) y tus clásicos retro favoritos en Nintendo 3DS y 2DS, actualizado a la <strong>v27.25.1</strong> y personalizado con la identidad visual <strong>SNES DR Tutoriales 2027</strong>.
+        </p>
+
+        <ul class="hero-highlights" role="list">
+          <li><strong>Núcleo actualizado v27.25.1</strong> con <code>nds-bootstrap</code> integrado</li>
+          <li><strong>Splash SNES DR Tutoriales 2027</strong> a pantalla completa en ambas pantallas (sin pantallas ajenas)</li>
+          <li><strong>Tema propio <code>DRTutoriales2027</code></strong> con texto nítido, reloj legible y paletas optimizadas</li>
+          <li><strong>8 sistemas clásicos ordenados</strong> y listos en <code>0:/roms/</code> sin carpetas innecesarias</li>
+        </ul>
+
+        <div class="hero-actions">
+          <a href="#instalacion" class="btn-primary">Cómo instalarlo bien</a>
+          <a href="#carpetas-roms" class="btn-secondary">Ver carpetas de ROMs</a>
+        </div>
+      </div>
+
+      <!-- Tarjeta visual estilo SNES / DSi -->
+      <aside class="snes-card" aria-label="Resumen de la edición DR Tutoriales 2027">
+        <div class="snes-top-bar">
+          <span class="snes-chip">EDICIÓN 2027</span>
+          <div class="snes-dots" aria-hidden="true">
+            <span class="d-red"></span>
+            <span class="d-yellow"></span>
+            <span class="d-green"></span>
+            <span class="d-blue"></span>
+          </div>
+        </div>
+        <div class="snes-screen">
+          <div class="snes-logo">DR <span>TUTORIALES</span></div>
+          <p class="snes-sub">TWiLight Menu++ v27.25.1</p>
+          <div class="snes-badges">
+            <span>NDS Nativo</span>
+            <span>GBA / GBC / GB</span>
+            <span>NES / SNES</span>
+            <span>SEGA</span>
+          </div>
+        </div>
+        <dl class="snes-specs">
+          <div>
+            <dt>Versión base</dt>
+            <dd>v27.25.1 oficial</dd>
+          </div>
+          <div>
+            <dt>Tema visual</dt>
+            <dd>DRTutoriales2027</dd>
+          </div>
+          <div>
+            <dt>Instalación</dt>
+            <dd>Siempre desde FBI</dd>
+          </div>
+          <div>
+            <dt>Compatible</dt>
+            <dd>Old / New 3DS y 2DS</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- EXPLORADOR INTERACTIVO DE CONSOLAS Y CARPETAS -->
+    <section id="carpetas-roms" class="section-block" aria-labelledby="roms-heading">
+      <div class="section-head">
+        <h2 id="roms-heading">Dónde poner cada juego en tu tarjeta SD</h2>
+        <p>Hemos dejado limpias únicamente las 8 consolas más usadas para que nunca te líes. Filtra por familia o haz clic en cualquier ruta para copiarla.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar consolas soportadas">
+        <button type="button" class="filter-btn is-active" data-cat="all" aria-pressed="true">Todas (8)</button>
+        <button type="button" class="filter-btn" data-cat="portatil" aria-pressed="false">Portátiles Nintendo</button>
+        <button type="button" class="filter-btn" data-cat="sobremesa" aria-pressed="false">Sobremesa Nintendo</button>
+        <button type="button" class="filter-btn" data-cat="sega" aria-pressed="false">Clásicas SEGA</button>
+      </div>
+
+      <div id="roms-grid" class="roms-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- INSTALACION CORRECTA -->
+    <section id="instalacion" class="section-block" aria-labelledby="install-heading">
+      <div class="section-head">
+        <h2 id="install-heading">Guía de instalación correcta (sin errores)</h2>
+        <p>Sigue estos 3 pasos exactos para que TWiLight Menu++ aparezca con su icono en el Menú HOME y funcione a la primera.</p>
+      </div>
+
+      <div class="warning-banner" role="note">
+        <strong>AVISO IMPORTANTE — Instala siempre desde FBI (NUNCA desde GodMode9):</strong>
+        <p><code>TWiLightMenu.cia</code> es un título DSiWare. Si lo instalas con el comando <em>Install</em> de GodMode9, puede quedarse una casilla en blanco y lanzar un error con letras rojas al abrirlo. Instálalo siempre desde la aplicación <strong>FBI</strong> en el Menú HOME.</p>
+      </div>
+
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <h3>Copia los archivos a la raíz de la tarjeta SD</h3>
+            <p>Copia la carpeta <code>_nds/</code>, la carpeta <code>roms/</code>, el archivo <code>BOOT.NDS</code> y <code>TWiLightMenu.cia</code> en la raíz de tu tarjeta SD (<code>0:/</code>). Si usas el paquete completo de <a href="../3. magnethax 2027/index.html" class="inline-link">MagnetHax 2027 Graphic Edition</a>, estos archivos ya vienen preparados y sincronizados.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <h3>Instala <code>TWiLightMenu.cia</code> desde FBI</h3>
+            <p>Enciende tu Nintendo 3DS / 2DS ya liberada, abre <strong>FBI</strong> en el Menú HOME y entra en: <code>SD</code> → selecciona <code>TWiLightMenu.cia</code> → <strong>Install CIA</strong> (o <em>Install and delete CIA</em>). Espera a que termine y pulsa <code>A</code>.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <h3>Coloca tus copias de juegos y ¡a jugar!</h3>
+            <p>Vuelve al Menú HOME, abre el nuevo regalo de <strong>TWiLight Menu++</strong> y disfruta del tema <code>DRTutoriales2027</code>. Tus partidas guardadas (<code>.sav</code>) se crearán automáticamente dentro de una subcarpeta <code>saves/</code> junto a cada consola.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ESTRUCTURA DE ARCHIVOS EN LA SD -->
+    <section class="section-block" aria-labelledby="tree-heading">
+      <div class="section-head">
+        <h2 id="tree-heading">Estructura limpia de archivos en tu tarjeta SD</h2>
+        <p>Así debe quedar la raíz de tu SD para que TWiLight Menu++ arranque rápido y con tu tema personalizado.</p>
+      </div>
+
+      <pre class="sd-tree"><code>0:/ (Raíz de la tarjeta SD)
+├── BOOT.NDS                                   ← Lanzador principal (¡nunca borrar!)
+├── TWiLightMenu.cia                           ← Instalador DSiWare (instalar desde FBI)
+├── _nds/
+│   ├── nds-bootstrap-release.nds              ← Motor nativo para juegos Nintendo DS
+│   └── TWiLightMenu/
+│       ├── settings.ini                       ← Configuración en español + tema DRTutoriales2027
+│       ├── extras/
+│       │   ├── splashtop.gif                  ← Pantalla superior SNES DR Tutoriales 2027
+│       │   └── splashbottom.gif               ← Pantalla inferior SNES DR Tutoriales 2027
+│       └── dsimenu/themes/DRTutoriales2027/   ← Fondos, paletas y tema personalizado
+└── roms/
+    ├── nds/   ├── gba/   ├── gb/    ├── nes/
+    ├── snes/  ├── gen/   ├── sms/   └── gg/</code></pre>
+    </section>
+
+    <!-- FAQ ACCESIBLE -->
+    <section class="section-block accordion" aria-labelledby="faq-heading">
+      <div class="section-head">
+        <h2 id="faq-heading">Solución rápida de problemas</h2>
+      </div>
+
+      <details>
+        <summary>Me aparece una casilla vacía sin icono y al entrar salen letras rojas</summary>
+        <div class="details-body">
+          <p>Ocurre cuando <code>TWiLightMenu.cia</code> se instaló desde GodMode9 en lugar de FBI. Solución rápida: entra en <em>Configuración de la consola → Gestión de datos → DSiWare</em>, borra el título dañado, abre <strong>FBI</strong> e instala de nuevo <code>0:/TWiLightMenu.cia</code>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Dice que falta BOOT.NDS al abrir TWiLight Menu++</summary>
+        <div class="details-body">
+          <p>Asegúrate de que el archivo <code>BOOT.NDS</code> está directamente en la raíz de la tarjeta SD (<code>0:/BOOT.NDS</code>) y no dentro de una subcarpeta. El instalador MagnetHax 2027 nunca borra este archivo durante la limpieza.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>¿Dónde se guardan mis partidas y cómo hago copia de seguridad?</summary>
+        <div class="details-body">
+          <p>Cada vez que juegas un título de Nintendo DS o retro, TWiLight Menu++ guarda automáticamente tu partida (<code>.sav</code>) dentro de la carpeta <code>saves/</code> situada en la misma carpeta de la consola (por ejemplo <code>0:/roms/nds/saves/</code>). Basta con copiar esa carpeta a tu PC para tener copia de seguridad.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>¿Qué diferencias hay entre Old 3DS/2DS y New 3DS/2DS XL?</summary>
+        <div class="details-body">
+          <p>Los juegos de Nintendo DS funcionan de forma nativa mediante el hardware DS interno en <strong>todos</strong> los modelos (Old y New) al 100 % de velocidad. En emuladores como SNES o GBA, las consolas <strong>New 3DS / New 2DS XL</strong> ofrecen un extra de fluidez gracias a su procesador más rápido.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>TWiLight Menu++ — Edición DR Tutoriales 2027</strong> · Parte de <a href="../index.html">Nintendo Lab</a></p>
+      <p class="footer-sub">Basado en el proyecto open-source DS-Homebrew/TWiLightMenu v27.25.1. No incluye ROMs ni juegos comerciales. Sin afiliación con Nintendo Co., Ltd.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

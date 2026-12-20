@@ -458,6 +458,16 @@ body {
   color: #f2f9fa;
 }
 
+.tile-art[data-theme="magnethax"] {
+  background: linear-gradient(135deg, #0b1324 0%, #162b4d 100%);
+  color: #e6fffb;
+}
+
+.tile-art[data-theme="twilight"] {
+  background: linear-gradient(135deg, #3b32b3 0%, #231d6b 100%);
+  color: #eef0ff;
+}
+
 .tile-art[data-theme="upcoming"] {
   background: linear-gradient(135deg, #353b46 0%, #232730 100%);
   color: #e4e8f0;
@@ -593,6 +603,22 @@ body {
 
 .launch-link[data-accent="3ds"]:hover {
   background: #005862;
+}
+
+.launch-link[data-accent="magnethax"] {
+  background: #0d7a6e;
+}
+
+.launch-link[data-accent="magnethax"]:hover {
+  background: #095f56;
+}
+
+.launch-link[data-accent="twilight"] {
+  background: #4f46e5;
+}
+
+.launch-link[data-accent="twilight"]:hover {
+  background: #3f36c9;
 }
 
 .launch-link:active {

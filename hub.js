@@ -83,6 +83,35 @@
         </svg>
       `;
     }
+    if (kind === 'magnethax') {
+      return `
+        <svg viewBox="0 0 156 84" width="146" height="78" fill="none" aria-hidden="true">
+          <rect x="20" y="5" width="116" height="36" rx="7" fill="#0b1324" stroke="#2dd4bf" stroke-width="2"/>
+          <rect x="28" y="11" width="100" height="8" rx="2" fill="#162440"/>
+          <text x="78" y="17.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#2dd4bf">MAGNETHAX 2027</text>
+          <rect x="28" y="23" width="60" height="11" rx="2" fill="#162440" stroke="#334e7b" stroke-width="1"/>
+          <rect x="92" y="23" width="36" height="11" rx="2" fill="#162440" stroke="#2dd4bf" stroke-width="1"/>
+          <rect x="30" y="45" width="96" height="34" rx="7" fill="#0b1324" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="38" y="50" width="36" height="10" rx="2" fill="#243b68" stroke="#2dd4bf" stroke-width="1.3"/>
+          <rect x="82" y="50" width="36" height="10" rx="2" fill="#1a2b4c" stroke="#38bdf8" stroke-width="1"/>
+          <rect x="38" y="64" width="36" height="10" rx="2" fill="#1a2b4c" stroke="#818cf8" stroke-width="1"/>
+          <rect x="82" y="64" width="36" height="10" rx="2" fill="#1a2b4c" stroke="#4ade80" stroke-width="1"/>
+        </svg>
+      `;
+    }
+    if (kind === 'twilight') {
+      return `
+        <svg viewBox="0 0 156 84" width="146" height="78" fill="none" aria-hidden="true">
+          <rect x="24" y="10" width="108" height="64" rx="10" fill="#191d2b" stroke="#e2e8f0" stroke-width="2"/>
+          <rect x="34" y="18" width="88" height="30" rx="5" fill="#272c42" stroke="#818cf8" stroke-width="1.6"/>
+          <text x="78" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#f8fafc">TWiLight++</text>
+          <circle cx="54" cy="60" r="4.5" fill="#d92638"/>
+          <circle cx="70" cy="60" r="4.5" fill="#d99b00"/>
+          <circle cx="86" cy="60" r="4.5" fill="#168a51"/>
+          <circle cx="102" cy="60" r="4.5" fill="#225fd1"/>
+        </svg>
+      `;
+    }
     return `
       <svg viewBox="0 0 156 84" width="146" height="78" fill="none" aria-hidden="true">
         <rect x="24" y="12" width="108" height="60" rx="8" stroke="#9aa4b5" stroke-width="2" stroke-dasharray="5 4"/>
