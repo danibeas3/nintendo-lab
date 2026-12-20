@@ -53,87 +53,27 @@
         </ul>
 
         <div class="hero-actions">
-          <a href="#guia-pasos" class="btn-primary">Ver guía paso a paso</a>
-          <a href="#herramientas" class="btn-secondary">Explorar las 6 áreas</a>
+          <a href="https://drive.google.com/file/d/13aX5Virt8G1mjnBq3sb88-BMObkQzkAe/view?usp=drivesdk" class="btn-primary" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+            <span>Descargar MagnetHax 2027 (.rar)</span>
+          </a>
+          <a href="#guia-pasos" class="btn-secondary">Ver guía paso a paso</a>
         </div>
+        <p class="download-note">Archivo: <code>0. Archivos SD 3DS-2DS - 2027.rar</code> · Descomprime y copia el contenido a la raíz de tu SD (FAT32). TWiLight Menu++ se descarga aparte.</p>
       </div>
 
-      <!-- Maqueta interactiva de las 2 pantallas reales 400x240 y 320x240 -->
-      <div class="ds-preview-wrap" aria-label="Vista interactiva de las dos pantallas de MagnetHax 2027 Graphic Edition">
-        <div class="ds-shell">
-          <div class="ds-top-screen" aria-live="polite">
-            <div class="ds-top-header">
-              <div class="ds-logo-mark" aria-hidden="true">DR</div>
-              <div class="ds-header-titles">
-                <strong>MagnetHax 2027</strong>
-                <span>Graphic Edition · DR Tutoriales</span>
-              </div>
-              <span class="ds-ver-pill">v1.0</span>
-            </div>
-
-            <div class="ds-console-bar">
-              <div>
-                <strong>Old 3DS · EUR</strong> <span class="ds-tag">[ntrboot]</span>
-                <div class="ds-muted">Serie: SEF11114876</div>
-              </div>
-              <div class="ds-bat-box">
-                <span class="ds-bat-pct">84%</span>
-                <span class="ds-bat-sub">Cargando</span>
-              </div>
-            </div>
-
-            <div class="ds-sd-bar">
-              <div class="ds-sd-labels">
-                <strong>SD usada: 12%</strong>
-                <span>Libre: 28.00 GiB / 32.00 GiB</span>
-              </div>
-              <div class="ds-progress-track"><span style="width: 12%"></span></div>
-            </div>
-
-            <div class="ds-context-card" id="preview-context" data-accent="teal">
-              <strong id="preview-title">Liberar 3DS - MagnetHax 2027</strong>
-              <p id="preview-desc">Instala Boot9Strap 1.4, Luma3DS v13.5 ESP y aplicaciones. Menú gráfico propio Paso 1 y Paso 2 con retorno automático.</p>
-              <span class="ds-context-badge" id="preview-badge">Instalador oficial · Confirmación paso a paso</span>
-            </div>
-          </div>
+      <!-- Maqueta interactiva fiel de las 2 pantallas reales 400x240 y 320x240 -->
+      <div class="ds-preview-wrap" aria-label="Simulador interactivo completo de MagnetHax 2027 Graphic Edition">
+        <div class="ds-shell" id="ds-simulator">
+          <div class="ds-top-screen" id="ds-top-screen" aria-live="polite"></div>
 
           <div class="ds-hinge" aria-hidden="true"><span></span></div>
 
-          <div class="ds-bot-screen">
-            <div class="ds-bot-header">Toca una tarjeta para ver su detalle arriba</div>
-            <div class="ds-card-grid" role="group" aria-label="Tarjetas de la interfaz en pantalla inferior">
-              <button type="button" class="ds-card is-active" data-tool="release" data-accent="teal">
-                <strong>Liberar 3DS</strong>
-                <span>MagnetHax</span>
-              </button>
-              <button type="button" class="ds-card" data-tool="recover" data-accent="blue">
-                <strong>Recuperar</strong>
-                <span>Reparar sistema</span>
-              </button>
-              <button type="button" class="ds-card" data-tool="backup" data-accent="indigo">
-                <strong>Copias</strong>
-                <span>NAND y archivos</span>
-              </button>
-              <button type="button" class="ds-card" data-tool="diag" data-accent="green">
-                <strong>Diagnóstico</strong>
-                <span>Estado de consola</span>
-              </button>
-              <button type="button" class="ds-card" data-tool="tools" data-accent="amber">
-                <strong>Avanzadas</strong>
-                <span>Otras utilidades</span>
-              </button>
-              <button type="button" class="ds-card" data-tool="power" data-accent="red">
-                <strong>Energía</strong>
-                <span>Reiniciar / Apagar</span>
-              </button>
-            </div>
-            <div class="ds-bot-footer">
-              <span>DRTutoriales · ARM9</span>
-              <span class="ds-exit-pill">Salir a GM9</span>
-            </div>
-          </div>
+          <div class="ds-bot-screen" id="ds-bot-screen"></div>
         </div>
-        <p class="preview-caption">Simulación interactiva de las pantallas reales (<code>400×240</code> y <code>320×240</code>): haz clic en cada tarjeta.</p>
+        <p class="preview-caption" id="preview-hint">Simulador fiel (<code>400×240</code> y <code>320×240</code>): <strong>1.er clic</strong> enfoca, <strong>2.º clic</strong> entra al submenú real. También puedes usar las flechas, Enter y Esc.</p>
       </div>
     </section>
 
@@ -253,7 +193,7 @@
           <span class="step-num">5</span>
           <div class="step-body">
             <h3>¡Consola liberada y lista!</h3>
-            <p>Al reiniciar, el encendido normal abrirá el <strong>Menú HOME de Nintendo</strong> con Luma3DS activo. Si quieres instalar juegos de Nintendo DS y retro, continúa con <a href="../4. twilight menu 2027/index.html" class="inline-link">TWiLight Menu++ DR Tutoriales 2027</a> instalando <code>TWiLightMenu.cia</code> desde FBI.</p>
+            <p>Al reiniciar, el encendido normal abrirá el <strong>Menú HOME de Nintendo</strong> con Luma3DS activo. Si además quieres añadir juegos de Nintendo DS y emuladores retro, descarga el paquete independiente de <a href="../4. twilight menu 2027/index.html" class="inline-link">TWiLight Menu++ DR Tutoriales 2027</a> (va separado de MagnetHax) e instala <code>TWiLightMenu.cia</code> desde FBI.</p>
           </div>
         </li>
       </ol>

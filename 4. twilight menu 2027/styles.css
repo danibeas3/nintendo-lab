@@ -265,6 +265,13 @@ code {
 .btn-primary {
   background: var(--indigo);
   color: #ffffff;
+  gap: 0.5rem;
+}
+
+.download-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
 }
 
 .btn-primary:hover {
